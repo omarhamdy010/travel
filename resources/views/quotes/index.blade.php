@@ -4,7 +4,7 @@
 @section('content')
 <div class="page-header">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
             <div>
                 <h2><i class="bi bi-collection me-2"></i>عروض الأسعار</h2>
                 <div class="sub">جميع العروض المحفوظة</div>

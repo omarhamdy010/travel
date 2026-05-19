@@ -2,7 +2,7 @@
 @section('title', 'عرض سعر جديد')
 @section('content')
 <div class="row g-4">
-    <div class="col-lg-8">
+    <div class="col-12 col-lg-8">
         <div class="quote-card">
             <div class="quote-card-header">
                 <div class="d-flex align-items-center gap-2 mb-1">
@@ -118,7 +118,7 @@
                     <div id="roomsContainer">
                         <div class="room-row" data-index="0">
                             <div class="row g-2 align-items-center">
-                                <div class="col-md-3">
+                                <div class="col-5 col-md-3">
                                     <label class="form-label">النوع</label>
                                     <select name="rooms[0][type]" class="form-select form-select-sm" required>
                                         <option value="dbl">دبل (DBL)</option>
@@ -126,17 +126,22 @@
                                         <option value="tpl">ثلاثي (TPL)</option>
                                     </select>
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-3 col-md-2">
                                     <label class="form-label">العدد</label>
                                     <input type="number" name="rooms[0][qty]" class="form-control form-control-sm" value="1" min="1" max="20" required>
                                 </div>
-                                <div class="col-md-5">
+                                <div class="col-4 col-md-2 d-flex align-items-end justify-content-end d-md-none">
+                                    <button type="button" class="btn btn-sm btn-outline-danger w-100 remove-room" style="display:none;padding:7px">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-5">
                                     <label class="form-label">إضافة</label>
                                     <select name="rooms[0][supplement_id]" class="form-select form-select-sm supplement-select">
                                         <option value="">بدون إضافة</option>
                                     </select>
                                 </div>
-                                <div class="col-md-2 d-flex align-items-end">
+                                <div class="col-md-2 d-none d-md-flex align-items-end">
                                     <button type="button" class="btn btn-sm btn-outline-danger w-100 remove-room" style="display:none;padding:7px">
                                         <i class="bi bi-trash"></i>
                                     </button>
@@ -190,7 +195,7 @@
     </div>
 
     {{-- Sidebar tips --}}
-    <div class="col-lg-4">
+    <div class="col-lg-4 d-none d-lg-block">
         <div class="filter-card mb-3">
             <h6>نصائح سريعة</h6>
             <div class="small text-muted" style="line-height:1.8">
@@ -280,15 +285,17 @@ document.getElementById('addRoom').addEventListener('click', () => {
     const div = document.createElement('div');
     div.className = 'room-row'; div.dataset.index = i;
     div.innerHTML = `<div class="row g-2 align-items-center">
-        <div class="col-md-3"><label class="form-label">النوع</label>
+        <div class="col-5 col-md-3"><label class="form-label">النوع</label>
             <select name="rooms[${i}][type]" class="form-select form-select-sm" required>
                 <option value="dbl">دبل (DBL)</option><option value="sgl">فردي (SGL)</option><option value="tpl">ثلاثي (TPL)</option>
             </select></div>
-        <div class="col-md-2"><label class="form-label">العدد</label>
+        <div class="col-3 col-md-2"><label class="form-label">العدد</label>
             <input type="number" name="rooms[${i}][qty]" class="form-control form-control-sm" value="1" min="1" max="20" required></div>
-        <div class="col-md-5"><label class="form-label">إضافة</label>
+        <div class="col-4 col-md-2 d-flex align-items-end justify-content-end d-md-none">
+            <button type="button" class="btn btn-sm btn-outline-danger w-100 remove-room" style="padding:7px"><i class="bi bi-trash"></i></button></div>
+        <div class="col-12 col-md-5"><label class="form-label">إضافة</label>
             <select name="rooms[${i}][supplement_id]" class="form-select form-select-sm supplement-select">${suppOpts}</select></div>
-        <div class="col-md-2 d-flex align-items-end">
+        <div class="col-md-2 d-none d-md-flex align-items-end">
             <button type="button" class="btn btn-sm btn-outline-danger w-100 remove-room" style="padding:7px"><i class="bi bi-trash"></i></button></div>
     </div>`;
     document.getElementById('roomsContainer').appendChild(div);

@@ -1,11 +1,16 @@
 @extends('layouts.app')
 @section('title', 'تصفح الفنادق')
 @section('content')
+{{-- Mobile filter toggle --}}
+<button class="d-lg-none btn btn-outline-secondary w-100 mb-3" onclick="document.getElementById('filterSidebar').classList.toggle('d-none')" style="font-size:.88rem;font-weight:600">
+    <i class="bi bi-funnel me-1"></i> تصفية النتائج
+</button>
+
 <div class="row g-4">
 
     {{-- ── Filter Sidebar ── --}}
     <div class="col-lg-3">
-        <div class="filter-card">
+        <div class="filter-card d-none d-lg-block" id="filterSidebar">
             {{-- Search --}}
             <div class="mb-4">
                 <input type="text" id="searchInput" class="form-control" placeholder="ابحث عن فندق..." value="{{ request('q') }}">

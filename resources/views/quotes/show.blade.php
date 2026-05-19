@@ -140,11 +140,11 @@
     @endif
 
     {{-- Actions --}}
-    <div class="d-flex gap-3 justify-content-between">
+    <div class="d-flex flex-wrap gap-2 justify-content-between">
         <a href="{{ route('quotes.index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-right me-1"></i> العروض المحفوظة
         </a>
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-2 flex-wrap">
             <a href="{{ route('quotes.create') }}" class="btn btn-light border">
                 <i class="bi bi-plus-lg me-1"></i> عرض جديد
             </a>
@@ -211,6 +211,10 @@
     padding: 16px 24px;
     display: inline-block;
     min-width: 200px;
+    width: 100%;
+}
+@media (min-width: 768px) {
+    .hero-total { width: auto; }
 }
 .total-label { font-size: .78rem; color: rgba(255,255,255,.6); margin-bottom: 4px; }
 .total-amount { font-size: 2rem; font-weight: 900; color: #34d399; line-height: 1; }

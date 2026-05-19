@@ -213,6 +213,66 @@
         .tag-green { background: #d1fae5; color: #065f46; }
         .tag-yellow { background: #fef3c7; color: #92400e; }
         .tag-gray { background: #f1f5f9; color: #475569; }
+
+        /* ── Mobile Menu ────────────────────────── */
+        .mobile-menu-btn {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.15);
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .mobile-menu-btn:hover { background: rgba(255,255,255,.2); }
+        .mobile-menu {
+            display: none;
+            background: #0d1829;
+            border-top: 1px solid rgba(255,255,255,.07);
+            padding: 8px 0;
+        }
+        .mobile-menu.open { display: block; }
+        .mobile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            color: rgba(255,255,255,.75);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 600;
+            transition: background .15s;
+        }
+        .mobile-menu-item:hover,
+        .mobile-menu-item.active {
+            background: rgba(59,130,246,.15);
+            color: #fff;
+        }
+
+        /* ── Supplier Bar scroll ────────────────── */
+        .supplier-bar-inner {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+        .supplier-bar-inner::-webkit-scrollbar { display: none; }
+
+        /* ── Mobile tweaks ──────────────────────── */
+        @media (max-width: 767px) {
+            .container { padding-left: 12px; padding-right: 12px; }
+            .page-header h2 { font-size: 1.3rem; }
+            .filter-card { position: static; }
+            .hotel-card-img { height: 150px; }
+            .quote-card-header { padding: 16px 18px; }
+            .total-amount { font-size: 1.6rem; }
+            .section-title { font-size: .95rem; }
+            .p-4 { padding: 1rem !important; }
+        }
     </style>
     @stack('styles')
 </head>
@@ -225,7 +285,8 @@
             <i class="bi bi-airplane-fill" style="color:var(--accent)"></i>
             Travel<span>Pro</span>
         </a>
-        <div class="d-flex gap-1 flex-wrap">
+        {{-- Desktop links --}}
+        <div class="d-none d-md-flex gap-1 flex-wrap">
             <a href="{{ route('quotes.create') }}"    class="nav-pill {{ request()->routeIs('quotes.create') ? 'active' : '' }}"><i class="bi bi-plus-circle"></i>عرض جديد</a>
             <a href="{{ route('quotes.index') }}"     class="nav-pill {{ request()->routeIs('quotes.index') ? 'active' : '' }}"><i class="bi bi-collection"></i>العروض</a>
             <a href="{{ route('hotels.browser') }}"   class="nav-pill {{ request()->routeIs('hotels.browser') ? 'active' : '' }}"><i class="bi bi-building"></i>الفنادق</a>
@@ -233,12 +294,25 @@
             <a href="{{ route('import.index') }}"     class="nav-pill {{ request()->routeIs('import.*') ? 'active' : '' }}"><i class="bi bi-upload"></i>استيراد</a>
             <a href="{{ route('documentation') }}"    class="nav-pill {{ request()->routeIs('documentation') ? 'active' : '' }}"><i class="bi bi-book"></i>الدليل</a>
         </div>
+        {{-- Mobile hamburger --}}
+        <button class="d-md-none mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="القائمة">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </div>
+    {{-- Mobile dropdown --}}
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="{{ route('quotes.create') }}"    class="mobile-menu-item {{ request()->routeIs('quotes.create') ? 'active' : '' }}"><i class="bi bi-plus-circle"></i> عرض جديد</a>
+        <a href="{{ route('quotes.index') }}"     class="mobile-menu-item {{ request()->routeIs('quotes.index') ? 'active' : '' }}"><i class="bi bi-collection"></i> العروض</a>
+        <a href="{{ route('hotels.browser') }}"   class="mobile-menu-item {{ request()->routeIs('hotels.browser') ? 'active' : '' }}"><i class="bi bi-building"></i> الفنادق</a>
+        <a href="{{ route('hotels.manage.index') }}" class="mobile-menu-item {{ request()->routeIs('hotels.manage.*') ? 'active' : '' }}"><i class="bi bi-gear"></i> إدارة</a>
+        <a href="{{ route('import.index') }}"     class="mobile-menu-item {{ request()->routeIs('import.*') ? 'active' : '' }}"><i class="bi bi-upload"></i> استيراد</a>
+        <a href="{{ route('documentation') }}"    class="mobile-menu-item {{ request()->routeIs('documentation') ? 'active' : '' }}"><i class="bi bi-book"></i> الدليل</a>
     </div>
 </nav>
 
 {{-- ── Supplier Bar ── --}}
 <div class="supplier-bar">
-    <div class="container d-flex gap-2 align-items-center flex-wrap py-1">
+    <div class="container supplier-bar-inner py-1">
         <span class="text-muted small" style="color:rgba(255,255,255,.4)!important;font-size:.75rem">الشركة:</span>
         @foreach(App\Models\Supplier::all() as $sup)
         <a href="{{ request()->fullUrlWithQuery(['supplier' => $sup->slug]) }}"
